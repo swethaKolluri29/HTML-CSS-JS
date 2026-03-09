@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Banking Application</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #8fc4c9;
+    }
+
+    .container {
+      width: 80%;
+      margin: auto;
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .form-section {
+      text-align: left;
+      margin-top: 20px;
+      width: 60%;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(255,255,255,0.25);
+      padding: 16px 20px;
+      border-radius: 8px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .submit-btn {
+      background-color: #1e67ff;
+      padding: 10px 20px;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .submit-btn:hover {
+      background-color: #1550c3;
+    }
+
+    .error {
+      border-color: #d93025;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(217,48,37,0.15);
+    }
+
+    .toast {
+      width: 60%;
+      margin: 12px auto 0;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: #e6f6ed;
+      color: #136c3c;
+      border: 1px solid #b7e5c9;
+      display: none;
+      text-align: left;
+    }
+    .actions {
+      width: 60%;
+      margin: 18px auto 32px;
+      text-align: center;
+      display: none;
+    }
+
+    .actions button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .withdraw { background-color: #1e67ff; }
+    .deposit  { background-color: gray; }
+    .summary  { background-color: #00b4b4; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Banking Application</h1>
+    <div class="form-section">
+      <h3>Add account</h3>
+
+      <label for="accountNumber">Account number:</label>
+      <input id="accountNumber" type="text" placeholder="Enter your account number" />
+
+      <label for="bankName">Bank name:</label>
+      <input id="bankName" type="text" placeholder="Enter your bank name" />
+
+      <label for="ifsc">IFSC Code:</label>
+      <input id="ifsc" type="text" placeholder="Enter new IFSC code" />
+
+      <button id="submitBtn" class="submit-btn">Submit</button>
+      <div id="successToast" class="toast">Account added successfully.</div>
+    </div>
+    <div id="actions" class="actions">
+      <button id="withdrawBtn" class="withdraw">Withdraw</button>
+      <button id="depositBtn"  class="deposit">Deposit</button>
+      <button class="summary">Summary</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const accountNumberInput = document.getElementById('accountNumber');
+      const bankNameInput = document.getElementById('bankName');
+      const ifscInput = document.getElementById('ifsc');
+      const submitBtn = document.getElementById('submitBtn');
+      const actions = document.getElementById('actions');
+      const successToast = document.getElementById('successToast');
+      const withdrawBtn = document.getElementById('withdrawBtn');
+      const depositBtn = document.getElementById('depositBtn');
+
+      function clearErrors() {
+        [accountNumberInput, bankNameInput, ifscInput].forEach(inp => inp.classList.remove('error'));
+      }
+
+      function showToast(msg) {
+        successToast.textContent = msg;
+        successToast.style.display = 'block';
+        setTimeout(() => { successToast.style.display = 'none'; }, 3000);
+      }
+
+      submitBtn.addEventListener('click', function () {
+        clearErrors();
+
+        const accountNumber = accountNumberInput.value.trim();
+        const bankName = bankNameInput.value.trim();
+        const ifscRaw = ifscInput.value.trim();
+        const ifsc = ifscRaw.toUpperCase();
+
+        let hasEmpty = false;
+        if (!accountNumber) { accountNumberInput.classList.add('error'); hasEmpty = true; }
+        if (!bankName)      { bankNameInput.classList.add('error');      hasEmpty = true; }
+        if (!ifsc)          { ifscInput.classList.add('error');          hasEmpty = true; }
+
+        if (hasEmpty) {
+          alert('Please fill up the required fields.');
+          return;
+        }
+
+        const ifscPattern = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+        if (!ifscPattern.test(ifsc)) {
+          ifscInput.classList.add('error');
+          alert('Please enter a valid IFSC code (e.g., IDIB0001234).');
+          return;
+        }
+
+        const acctPattern = /^\d{9,18}$/;
+        if (!acctPattern.test(accountNumber)) {
+          accountNumberInput.classList.add('error');
+          alert('Please enter a valid account number (9–18 digits).');
+          return;
+        }
+        showToast('Account added successfully.');
+        actions.style.display = 'block';
+      });
+      withdrawBtn.addEventListener('click', function () {
+        window.location.href = '';
+      });
+
+      depositBtn.addEventListener('click', function () {
+        window.location.href = '';
+      });
+    })();
+  </script>
+</body>
+</html>
